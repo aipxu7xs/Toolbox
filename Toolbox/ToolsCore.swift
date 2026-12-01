@@ -2,11 +2,21 @@ import SwiftUI
 import CryptoKit
 import CoreImage.CIFilterBuiltins
 import Photos
+import AudioToolbox
 
 // ============================================================
 // 纯本机工具：文本 / 开发 / 换算 / 随机 / 时间 / 设备 / 图片
 // 全部不联网
 // ============================================================
+
+// MARK: - 到点提醒：响一声 + 震一下
+
+enum ToolAlert {
+    static func fire() {
+        AudioServicesPlaySystemSound(1005)
+        AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
+    }
+}
 
 // MARK: - 字数统计
 
@@ -920,7 +930,10 @@ struct CountdownTool: View {
         .onReceive(Timer.publish(every: 0.1, on: .main, in: .common).autoconnect()) { _ in
             guard running, remaining > 0 else { return }
             remaining = max(0, remaining - 0.1)
-            if remaining == 0 { running = false }
+            if remaining == 0 {
+                running = false
+                ToolAlert.fire()
+            }
         }
     }
 }
@@ -969,6 +982,7 @@ struct PomodoroTool: View {
                 isBreak.toggle()
                 remaining = isBreak ? 5 * 60 : 25 * 60
                 running = false
+                ToolAlert.fire()
             }
         }
     }
