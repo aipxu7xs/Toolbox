@@ -44,12 +44,26 @@ struct PickedVideo: Transferable {
 
     static var transferRepresentation: some TransferRepresentation {
         FileRepresentation(importedContentType: .movie) { received in
-            let name = "in-\(UUID().uuidString.prefix(8)).mov"
-            let dst = FileManager.default.temporaryDirectory.appendingPathComponent(name)
-            try? FileManager.default.removeItem(at: dst)
-            try? FileManager.default.copyItem(at: received.file, to: dst)
-            return PickedVideo(url: dst)
+            try copyIn(received.file)
         }
+        FileRepresentation(importedContentType: .mpeg4Movie) { received in
+            try copyIn(received.file)
+        }
+        FileRepresentation(importedContentType: .quickTimeMovie) { received in
+            try copyIn(received.file)
+        }
+        FileRepresentation(importedContentType: .video) { received in
+            try copyIn(received.file)
+        }
+    }
+
+    private static func copyIn(_ source: URL) throws -> PickedVideo {
+        let ext = source.pathExtension.isEmpty ? "mov" : source.pathExtension
+        let dst = FileManager.default.temporaryDirectory
+            .appendingPathComponent("in-\(UUID().uuidString.prefix(8)).\(ext)")
+        try? FileManager.default.removeItem(at: dst)
+        try FileManager.default.copyItem(at: source, to: dst)
+        return PickedVideo(url: dst)
     }
 }
 
@@ -141,146 +155,6 @@ struct OutputBlock: View {
             }, completionHandler: { ok, _ in
                 if ok { DispatchQueue.main.async { saved = true } }
             })
-        }
-    }
-}
-
-// ============================================================
-// 视频转 MP4
-// ============================================================
-
-struct VideoConvertToolView: View {
-    @State private var pickerItems: [PhotosPickerItem] = []
-    @State private var showImporter = false
-    @State private var source: URL?
-    @State private var info: MediaInfo?
-    @State private var working = false
-    @State private var progress: Double = 0
-    @State private var output: URL?
-    @State private var message = ""
-    @State private var isError = false
-    private let engine = ConversionEngine()
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            PhotosPicker(selection: $pickerItems, maxSelectionCount: 1, matching: .videos) {
-                pickLabel("从相册选视频", filled: source == nil)
-            }
-            Button {
-                showImporter = true
-            } label: {
-                pickLabel("从文件选", filled: false)
-            }
-            .buttonStyle(.plain)
-
-            if let info = info {
-                SolidCard(level: 1) {
-                    VStack(spacing: 0) {
-                        DetailRow(label: "格式", value: info.formatName.isEmpty ? "未知" : info.formatName)
-                        Divider().overlay(Theme.hairline)
-                        DetailRow(label: "分辨率", value: info.resolutionText)
-                        Divider().overlay(Theme.hairline)
-                        DetailRow(label: "时长", value: info.durationText)
-                    }
-                }
-            }
-            if working { ProgressBlock(value: progress, caption: "换壳中") }
-            if let output = output { OutputBlock(url: output) }
-            if !message.isEmpty {
-                Text(message)
-                    .font(.caption)
-                    .foregroundStyle(isError ? Color.orange : Theme.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            if source != nil && !working && output == nil {
-                PrimaryButton(title: "转成 MP4") { start() }
-            }
-        }
-        .fileImporter(isPresented: $showImporter,
-                      allowedContentTypes: [.movie, .video],
-                      allowsMultipleSelection: false,
-                      onCompletion: handleImport)
-        .onChange(of: pickerItems) { _, newItems in
-            guard let item = newItems.first else { return }
-            pickerItems = []
-            Task { await loadFromPicker(item) }
-        }
-    }
-
-    private func pickLabel(_ title: String, filled: Bool) -> some View {
-        Text(title)
-            .font(.subheadline)
-            .fontWeight(filled ? .semibold : .regular)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 13)
-            .background(filled ? Theme.accent : Theme.surface1)
-            .foregroundStyle(filled ? Color.white : Theme.textPrimary)
-            .clipShape(RoundedRectangle(cornerRadius: Theme.radiusRow, style: .continuous))
-    }
-
-    private func loadFromPicker(_ item: PhotosPickerItem) async {
-        do {
-            guard let picked = try await item.loadTransferable(type: PickedVideo.self) else {
-                throw ConversionError.unreadableFile
-            }
-            await MainActor.run {
-                source = picked.url
-                output = nil
-                message = ""
-            }
-            let probed = try MediaProbe.probe(url: picked.url)
-            await MainActor.run { info = probed }
-        } catch {
-            await MainActor.run {
-                isError = true
-                message = "读不出这个视频：\(error.localizedDescription)"
-            }
-        }
-    }
-
-    private func handleImport(_ result: Result<[URL], Error>) {
-        guard case .success(let urls) = result, let url = urls.first else { return }
-        let scoped = url.startAccessingSecurityScopedResource()
-        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        let dst = FileManager.default.temporaryDirectory
-            .appendingPathComponent("in-\(UUID().uuidString.prefix(8)).\(url.pathExtension)")
-        try? FileManager.default.copyItem(at: url, to: dst)
-        source = dst
-        output = nil
-        message = ""
-        if let probed = try? MediaProbe.probe(url: dst) { info = probed }
-    }
-
-    private func start() {
-        guard let source = source else { return }
-        working = true
-        progress = 0
-        isError = false
-        message = ""
-        Task {
-            do {
-                var job = ConversionJob(sourceURL: source, mediaInfo: info)
-                if let info = info {
-                    job.mode = ConversionEngine.decideMode(info: info,
-                                                           audioTrackIndex: info.audioStreams.first?.index)
-                } else {
-                    job.mode = .remux
-                }
-                let out = try await engine.convert(job: job) { value in
-                    Task { @MainActor in progress = value }
-                }
-                await MainActor.run {
-                    output = out
-                    working = false
-                    progress = 1
-                }
-            } catch {
-                await MainActor.run {
-                    working = false
-                    isError = true
-                    message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-                }
-            }
         }
     }
 }

@@ -80,6 +80,7 @@ enum HomeTab: Int, CaseIterable {
 
 struct RootView: View {
     @StateObject private var state = UserState()
+    @StateObject private var converter = ConversionStore()
     @State private var tab: HomeTab = .home
     @State private var path = NavigationPath()
     @State private var pinPicker = false
@@ -101,8 +102,12 @@ struct RootView: View {
                 .navigationDestination(for: ToolCategory.self) { cat in
                     CategoryDetailView(category: cat)
                 }
+                .navigationDestination(for: UUID.self) { jobID in
+                    VideoJobDetailView(jobID: jobID)
+                }
             }
             .environmentObject(state)
+            .environmentObject(converter)
 
             FloatingTabBar(
                 tab: $tab,

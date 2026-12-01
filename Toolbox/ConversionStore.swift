@@ -106,6 +106,14 @@ public final class ConversionStore: ObservableObject {
         jobs[index].mode = ConversionEngine.decideMode(info: info, audioTrackIndex: audioTrackIndex)
     }
 
+    /// 手动指定转换模式（「开始之前」那一页让用户自己拍板）
+    public func setMode(job: ConversionJob, mode: ConversionMode) {
+        guard let index = jobs.firstIndex(where: { $0.id == job.id }) else { return }
+        guard jobs[index].state == .pending || jobs[index].state == .failed
+                || jobs[index].state == .cancelled else { return }
+        jobs[index].mode = mode
+    }
+
     // MARK: - 开始 / 取消 / 删除
 
     public func start(job: ConversionJob) {

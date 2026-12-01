@@ -14,6 +14,7 @@
 		97A3AA6B4A7A543B8B6616B5 /* ToolDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FB1DFFF49D7C5231235C9E3 /* ToolDetailView.swift */; };
 		1DE2E96657176A7C6C6C7CD8 /* ToolsCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74794170B200F9E5671332DC /* ToolsCore.swift */; };
 		ECAC102DC7ED6889B74E3D98 /* ToolsMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = B82E98DB25418DA8DE3FC807 /* ToolsMedia.swift */; };
+		8CEBCABD453C329C071CD2C2 /* VideoFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC9053A4EFFCE363D694E692 /* VideoFlow.swift */; };
 		FCF0BC3317A9CFB75FEE68D1 /* ConversionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5383898F584E98B6F67352E9 /* ConversionStore.swift */; };
 		386FF1F2B2E9DCF985C2C215 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36CA909FF4C6EA01F2F07048 /* Models.swift */; };
 		7A807291BDA755B09C98A678 /* MediaProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22102101AA1A44F7294EF343 /* MediaProbe.swift */; };
@@ -57,6 +58,7 @@
 		2FB1DFFF49D7C5231235C9E3 /* ToolDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolDetailView.swift; sourceTree = "<group>"; };
 		74794170B200F9E5671332DC /* ToolsCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsCore.swift; sourceTree = "<group>"; };
 		B82E98DB25418DA8DE3FC807 /* ToolsMedia.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsMedia.swift; sourceTree = "<group>"; };
+		DC9053A4EFFCE363D694E692 /* VideoFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoFlow.swift; sourceTree = "<group>"; };
 		5383898F584E98B6F67352E9 /* ConversionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversionStore.swift; sourceTree = "<group>"; };
 		E4A605BDA8C98CB5E2D208BE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		72C270426FD3507116D2A9FD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -100,6 +102,7 @@
 			2FB1DFFF49D7C5231235C9E3 /* ToolDetailView.swift */,
 			74794170B200F9E5671332DC /* ToolsCore.swift */,
 			B82E98DB25418DA8DE3FC807 /* ToolsMedia.swift */,
+			DC9053A4EFFCE363D694E692 /* VideoFlow.swift */,
 			5383898F584E98B6F67352E9 /* ConversionStore.swift */,
 			E4A605BDA8C98CB5E2D208BE /* Assets.xcassets */,
 			72C270426FD3507116D2A9FD /* Info.plist */,
@@ -183,6 +186,7 @@
 			97A3AA6B4A7A543B8B6616B5 /* ToolDetailView.swift in Sources */,
 			1DE2E96657176A7C6C6C7CD8 /* ToolsCore.swift in Sources */,
 			ECAC102DC7ED6889B74E3D98 /* ToolsMedia.swift in Sources */,
+			8CEBCABD453C329C071CD2C2 /* VideoFlow.swift in Sources */,
 			FCF0BC3317A9CFB75FEE68D1 /* ConversionStore.swift in Sources */,
 			386FF1F2B2E9DCF985C2C215 /* Models.swift in Sources */,
 			7A807291BDA755B09C98A678 /* MediaProbe.swift in Sources */,

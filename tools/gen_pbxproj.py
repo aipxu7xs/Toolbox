@@ -27,6 +27,7 @@ APP_FILES = [
     ("Toolbox", "ToolDetailView.swift", "sourcecode.swift"),
     ("Toolbox", "ToolsCore.swift", "sourcecode.swift"),
     ("Toolbox", "ToolsMedia.swift", "sourcecode.swift"),
+    ("Toolbox", "VideoFlow.swift", "sourcecode.swift"),
     ("Toolbox", "ConversionStore.swift", "sourcecode.swift"),
     ("Toolbox", "Assets.xcassets", "folder.assetcatalog"),
     ("Toolbox", "Info.plist", "text.plist.xml"),
@@ -48,7 +49,8 @@ EXT_FILES = [
 ]
 
 APP_SOURCES = ["ToolboxApp.swift", "Theme.swift", "ToolRegistry.swift", "RootView.swift",
-               "HomeView.swift", "ToolDetailView.swift", "ToolsCore.swift", "ToolsMedia.swift", "ConversionStore.swift",
+               "HomeView.swift", "ToolDetailView.swift", "ToolsCore.swift", "ToolsMedia.swift",
+               "VideoFlow.swift", "ConversionStore.swift",
                "Models.swift", "MediaProbe.swift", "ConversionEngine.swift", "FeatureEngine.swift",
                "ArchiveEngine.swift", "LivePhotoEngine.swift", "LinkDownloader.swift"]
 EXT_SOURCES = ["ShareViewController.swift",
