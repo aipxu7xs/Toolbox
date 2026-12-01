@@ -2,23 +2,29 @@ import SwiftUI
 
 // ============================================================
 // 首页：搜索是第一元素（Raycast），最近使用一行（Linear 的钉住逻辑），
-// 分类清单式排版（Things）
+// 分类胶囊 + 四列宫格，一屏尽量看全，不再靠长清单硬滚
 // ============================================================
 
 struct HomeView: View {
     @EnvironmentObject private var state: UserState
     @State private var query = ""
+    @State private var selectedCategory: ToolCategory?
     @FocusState private var searchFocused: Bool
+
+    private let gridColumns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 4)
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Theme.sectionGap) {
+            VStack(alignment: .leading, spacing: 16) {
                 greeting
                 SearchField(text: $query, focused: $searchFocused)
 
                 if query.isEmpty {
-                    recentSection
-                    categorySections
+                    categoryChips
+                    if selectedCategory == nil {
+                        recentSection
+                    }
+                    toolsGrid
                 } else {
                     resultsSection
                 }
@@ -30,25 +36,91 @@ struct HomeView: View {
         .background(Theme.page)
         .toolbar(.hidden, for: .navigationBar)
         .scrollDismissesKeyboard(.interactively)
-        .onAppear {
-            // 进页即可输
-            searchFocused = true
-        }
     }
 
     // MARK: 抬头
 
     private var greeting: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
             Text(timeGreeting())
-                .font(.largeTitle)
+                .font(.title2)
                 .fontWeight(.bold)
                 .foregroundStyle(Theme.textPrimary)
-            Text("共 \(ToolRegistry.count) 个工具 · 全部离线可用")
-                .font(.footnote)
+            Spacer(minLength: 6)
+            Text("\(ToolRegistry.count) 个")
+                .font(.caption)
                 .foregroundStyle(Theme.textSecondary)
+                .monospacedDigit()
         }
-        .padding(.top, 6)
+        .padding(.top, 4)
+    }
+
+    // MARK: 分类胶囊
+
+    private var categoryChips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                chip(nil, title: "全部", count: ToolRegistry.count)
+                ForEach(ToolCategory.allCases) { cat in
+                    chip(cat, title: cat.title, count: ToolRegistry.tools(in: cat).count)
+                }
+            }
+            .padding(.vertical, 2)
+        }
+        .scrollClipDisabled()
+    }
+
+    private func chip(_ cat: ToolCategory?, title: String, count: Int) -> some View {
+        let on = selectedCategory == cat
+        return Button {
+            withAnimation(.easeOut(duration: 0.16)) { selectedCategory = cat }
+        } label: {
+            HStack(spacing: 5) {
+                Text(title)
+                    .font(.footnote)
+                    .fontWeight(on ? .semibold : .regular)
+                Text("\(count)")
+                    .font(.caption2)
+                    .foregroundStyle(on ? Color.white.opacity(0.7) : Theme.textTertiary)
+                    .monospacedDigit()
+            }
+            .foregroundStyle(on ? Color.white : Theme.textPrimary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .background(on ? Theme.accent : Theme.surface1)
+            .clipShape(Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: 宫格
+
+    private var toolsGrid: some View {
+        let tools = selectedCategory.map { ToolRegistry.tools(in: $0) } ?? ToolRegistry.all
+        return VStack(alignment: .leading, spacing: 10) {
+            GroupHeader(title: selectedCategory?.title ?? "全部工具", trailing: "\(tools.count)")
+            LazyVGrid(columns: gridColumns, spacing: 10) {
+                ForEach(tools) { tool in
+                    NavigationLink(value: tool) {
+                        ToolTile(tool: tool)
+                    }
+                    .buttonStyle(.plain)
+                    .contextMenu {
+                        Button {
+                            state.pin(tool.id)
+                        } label: {
+                            Label("钉到底部栏", systemImage: "pin")
+                        }
+                        Button {
+                            state.toggleFavorite(tool.id)
+                        } label: {
+                            Label(state.isFavorite(tool.id) ? "取消收藏" : "加入收藏",
+                                  systemImage: state.isFavorite(tool.id) ? "star.slash" : "star")
+                        }
+                    }
+                }
+            }
+        }
     }
 
     // MARK: 最近使用
@@ -90,35 +162,6 @@ struct HomeView: View {
                     .padding(.vertical, 2)
                 }
                 .scrollClipDisabled()
-            }
-        }
-    }
-
-    // MARK: 分类清单
-
-    private var categorySections: some View {
-        VStack(alignment: .leading, spacing: Theme.sectionGap) {
-            ForEach(ToolCategory.allCases) { cat in
-                let tools = ToolRegistry.tools(in: cat)
-                if !tools.isEmpty {
-                    VStack(alignment: .leading, spacing: 10) {
-                        GroupHeader(title: cat.title, trailing: "\(tools.count)")
-                        VStack(spacing: 0) {
-                            ForEach(Array(tools.enumerated()), id: \.element.id) { index, tool in
-                                NavigationLink(value: tool) {
-                                    ToolRow(tool: tool)
-                                }
-                                .buttonStyle(.plain)
-                                if index != tools.count - 1 {
-                                    Rectangle()
-                                        .fill(Theme.hairline)
-                                        .frame(height: 0.5)
-                                        .padding(.leading, 46)
-                                }
-                            }
-                        }
-                    }
-                }
             }
         }
     }
@@ -252,6 +295,30 @@ struct ToolRow: View {
         .frame(minHeight: Theme.rowHeight)
         .contentShape(Rectangle())
         .background(highlighted ? Theme.accent.opacity(0.08) : Color.clear)
+    }
+}
+
+// ============================================================
+// 工具格子：四列宫格，一屏尽量多塞
+// ============================================================
+
+struct ToolTile: View {
+    let tool: Tool
+
+    var body: some View {
+        VStack(spacing: 6) {
+            ToolIcon(symbol: tool.icon, tint: tool.tint, size: 44)
+            Text(tool.name)
+                .font(.caption2)
+                .foregroundStyle(Theme.textPrimary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 10)
+        .background(Theme.surface1)
+        .clipShape(RoundedRectangle(cornerRadius: Theme.radiusCard, style: .continuous))
+        .contentShape(Rectangle())
     }
 }
 
