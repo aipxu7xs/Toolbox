@@ -24,6 +24,9 @@ APP_FILES = [
     ("Toolbox", "ToolRegistry.swift", "sourcecode.swift"),
     ("Toolbox", "RootView.swift", "sourcecode.swift"),
     ("Toolbox", "HomeView.swift", "sourcecode.swift"),
+    ("Toolbox", "Workshop.swift", "sourcecode.swift"),
+    ("Toolbox", "SettingsView.swift", "sourcecode.swift"),
+    ("Toolbox", "TimerStore.swift", "sourcecode.swift"),
     ("Toolbox", "ToolDetailView.swift", "sourcecode.swift"),
     ("Toolbox", "ToolsCore.swift", "sourcecode.swift"),
     ("Toolbox", "ToolsMedia.swift", "sourcecode.swift"),
@@ -49,7 +52,7 @@ EXT_FILES = [
 ]
 
 APP_SOURCES = ["ToolboxApp.swift", "Theme.swift", "ToolRegistry.swift", "RootView.swift",
-               "HomeView.swift", "ToolDetailView.swift", "ToolsCore.swift", "ToolsMedia.swift",
+               "HomeView.swift", "Workshop.swift", "SettingsView.swift", "TimerStore.swift", "ToolDetailView.swift", "ToolsCore.swift", "ToolsMedia.swift",
                "VideoFlow.swift", "ConversionStore.swift",
                "Models.swift", "MediaProbe.swift", "ConversionEngine.swift", "FeatureEngine.swift",
                "ArchiveEngine.swift", "LivePhotoEngine.swift", "LinkDownloader.swift"]
