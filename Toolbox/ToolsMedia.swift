@@ -1199,8 +1199,8 @@ struct UnzipToolView: View {
         }
         .fileImporter(isPresented: $showImporter,
                       allowedContentTypes: [.zip],
-                      allowsMultipleSelection: false) { result in
-            guard case .success(let urls) = result, let url = urls.first else { return }
+                      allowsMultipleSelection: false) { imported in
+            guard case .success(let urls) = imported, let url = urls.first else { return }
             let scoped = url.startAccessingSecurityScopedResource()
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
             let dst = FileManager.default.temporaryDirectory
