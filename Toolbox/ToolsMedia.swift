@@ -411,7 +411,7 @@ struct GifToolView: View {
     @State private var startAt: Double = 0
     @State private var length: Double = 3
     @State private var size: GifSize = .medium
-    @State private var fps: GifFPS = .medium
+    @State private var fps: GifFPS = .standard
     @State private var working = false
     @State private var progress: Double = 0
     @State private var output: URL?
@@ -449,7 +449,7 @@ struct GifToolView: View {
                                 get: { GifSize.allCases.firstIndex(of: size) ?? 1 },
                                 set: { size = GifSize.allCases[$0] }))
                     Text("帧率").font(.footnote).foregroundStyle(Theme.textSecondary)
-                    ChipPicker(options: GifFPS.allCases.map { "\($0.rawValue) fps" },
+                    ChipPicker(options: GifFPS.allCases.map { $0.label },
                                selection: Binding(
                                 get: { GifFPS.allCases.firstIndex(of: fps) ?? 1 },
                                 set: { fps = GifFPS.allCases[$0] }))
@@ -1198,7 +1198,7 @@ struct UnzipToolView: View {
             }
         }
         .fileImporter(isPresented: $showImporter,
-                      allowedContentTypes: [.zip, .archive],
+                      allowedContentTypes: [.zip],
                       allowsMultipleSelection: false) { result in
             guard case .success(let urls) = result, let url = urls.first else { return }
             let scoped = url.startAccessingSecurityScopedResource()
