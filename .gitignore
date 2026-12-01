@@ -1,0 +1,7 @@
+.DS_Store
+*.xcuserdata/
+*.xcscmblueprint
+build/
+DerivedData/
+# AppIcon PNGs are generated at build time by tools/make_icons.py
+Remux/Assets.xcassets/AppIcon.appiconset/*.png

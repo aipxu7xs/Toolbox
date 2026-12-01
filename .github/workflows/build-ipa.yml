@@ -1,0 +1,52 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Generate app icons
+        run: python3 tools/make_icons.py
+
+      - name: Resolve Swift packages
+        run: xcodebuild -resolvePackageDependencies -project Toolbox.xcodeproj
+
+      - name: Build (unsigned)
+        run: |
+          xcodebuild -project Toolbox.xcodeproj \
+            -scheme Toolbox \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY= \
+            build
+
+      - name: Package IPA
+        run: |
+          APP=build/DerivedData/Build/Products/Release-iphoneos/Toolbox.app
+          test -d "$APP" || { echo "Toolbox.app not found"; ls -R build/DerivedData/Build/Products; exit 1; }
+          test -x "$APP/Toolbox" || { echo "Toolbox executable missing"; exit 1; }
+          test -d "$APP/PlugIns/ToolboxShareExtension.appex" || { echo "share extension missing"; exit 1; }
+          test -x "$APP/PlugIns/ToolboxShareExtension.appex/ToolboxShareExtension" || { echo "share extension executable missing"; exit 1; }
+          rm -rf Payload Toolbox-unsigned.ipa
+          mkdir Payload
+          cp -r "$APP" Payload/
+          ditto -c -k --sequesterRsrc --keepParent Payload Toolbox-unsigned.ipa
+          ls -lh Toolbox-unsigned.ipa
+          unzip -l Toolbox-unsigned.ipa | head -30
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Toolbox-unsigned-ipa
+          path: Toolbox-unsigned.ipa
+          if-no-files-found: error
