@@ -12,17 +12,19 @@ struct ToolDetailView: View {
     @State private var showNotes = false
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                header
-                ToolBody(tool: tool)
-                notesBlock
+        ZStack {
+            AppBackground()
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    header
+                    ToolBody(tool: tool)
+                    notesBlock
+                }
+                .padding(.horizontal, Theme.pageMargin)
+                .padding(.top, 6)
+                .padding(.bottom, 120)
             }
-            .padding(.horizontal, Theme.pageMargin)
-            .padding(.top, 6)
-            .padding(.bottom, 120)
         }
-        .background(Theme.page)
         .navigationTitle(tool.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

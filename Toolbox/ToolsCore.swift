@@ -241,7 +241,7 @@ struct CodecTool: View {
                         .font(.footnote).fontWeight(.medium)
                         .frame(maxWidth: .infinity).padding(.vertical, 11)
                         .background(decoded ? Theme.surface1 : Theme.accent)
-                        .foregroundStyle(decoded ? Theme.textSecondary : Color.white)
+                        .foregroundStyle(decoded ? Theme.textSecondary : Theme.onAccent)
                         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
                 .buttonStyle(.plain)
@@ -253,7 +253,7 @@ struct CodecTool: View {
                         .font(.footnote).fontWeight(.medium)
                         .frame(maxWidth: .infinity).padding(.vertical, 11)
                         .background(decoded ? Theme.accent : Theme.surface1)
-                        .foregroundStyle(decoded ? Color.white : Theme.textSecondary)
+                        .foregroundStyle(decoded ? Theme.onAccent : Theme.textSecondary)
                         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
                 .buttonStyle(.plain)
@@ -359,7 +359,7 @@ struct JSONTool: View {
                         .font(.footnote).fontWeight(.medium)
                         .frame(maxWidth: .infinity).padding(.vertical, 11)
                         .background(expanded ? Theme.accent : Theme.surface1)
-                        .foregroundStyle(expanded ? Color.white : Theme.textSecondary)
+                        .foregroundStyle(expanded ? Theme.onAccent : Theme.textSecondary)
                         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
                 .buttonStyle(.plain)
@@ -370,7 +370,7 @@ struct JSONTool: View {
                         .font(.footnote).fontWeight(.medium)
                         .frame(maxWidth: .infinity).padding(.vertical, 11)
                         .background(expanded ? Theme.surface1 : Theme.accent)
-                        .foregroundStyle(expanded ? Theme.textSecondary : Color.white)
+                        .foregroundStyle(expanded ? Theme.textSecondary : Theme.onAccent)
                         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
                 .buttonStyle(.plain)
@@ -1239,7 +1239,7 @@ struct ChipPicker: View {
                         Text(title)
                             .font(.footnote)
                             .fontWeight(selection == index ? .semibold : .regular)
-                            .foregroundStyle(selection == index ? Color.white : Theme.textSecondary)
+                            .foregroundStyle(selection == index ? Theme.onAccent : Theme.textSecondary)
                             .padding(.horizontal, 13)
                             .padding(.vertical, 8)
                             .background(selection == index ? Theme.accent : Theme.surface1)

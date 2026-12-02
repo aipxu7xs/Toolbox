@@ -369,6 +369,20 @@ struct ToolIcon: View {
     }
 }
 
+/// 按工具 id 跳转；找不到就原样显示，不会出现点了没反应的死链
+struct ToolLink<Label: View>: View {
+    let id: String
+    @ViewBuilder var label: Label
+
+    var body: some View {
+        if let tool = ToolRegistry.tool(id) {
+            NavigationLink(value: tool) { label }
+        } else {
+            label
+        }
+    }
+}
+
 // ============================================================
 // 流式布局：胶囊自动换行
 // ============================================================

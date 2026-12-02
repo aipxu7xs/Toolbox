@@ -79,6 +79,15 @@ struct WorkshopView: View {
     let workshop: Workshop
 
     var body: some View {
+        switch workshop {
+        case .text:  TextWorkshopView()
+        case .files: FilesWorkshopView()
+        case .media: MediaWorkshopView()
+        default:     genericList
+        }
+    }
+
+    private var genericList: some View {
         ZStack {
             AppBackground()
             ScrollView {

@@ -124,7 +124,7 @@ struct OutputBlock: View {
                             .font(.footnote).fontWeight(.medium)
                             .frame(maxWidth: .infinity).padding(.vertical, 10)
                             .background(Theme.accent)
-                            .foregroundStyle(Color.white)
+                            .foregroundStyle(Theme.onAccent)
                             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
                     .buttonStyle(.plain)
@@ -181,7 +181,7 @@ struct AudioExtractToolView: View {
                 Text(source == nil ? "从相册选视频" : "换一个")
                     .font(.subheadline).fontWeight(.semibold)
                     .frame(maxWidth: .infinity).padding(.vertical, 13)
-                    .background(Theme.accent).foregroundStyle(Color.white)
+                    .background(Theme.accent).foregroundStyle(Theme.onAccent)
                     .clipShape(RoundedRectangle(cornerRadius: Theme.radiusRow, style: .continuous))
             }
             Button {
@@ -299,7 +299,7 @@ struct GifToolView: View {
                 Text(source == nil ? "从相册选视频" : "换一个")
                     .font(.subheadline).fontWeight(.semibold)
                     .frame(maxWidth: .infinity).padding(.vertical, 13)
-                    .background(Theme.accent).foregroundStyle(Color.white)
+                    .background(Theme.accent).foregroundStyle(Theme.onAccent)
                     .clipShape(RoundedRectangle(cornerRadius: Theme.radiusRow, style: .continuous))
             }
 
@@ -408,7 +408,7 @@ struct RingtoneToolView: View {
                 Text(source == nil ? "从相册选视频 / 音频" : "换一个")
                     .font(.subheadline).fontWeight(.semibold)
                     .frame(maxWidth: .infinity).padding(.vertical, 13)
-                    .background(Theme.accent).foregroundStyle(Color.white)
+                    .background(Theme.accent).foregroundStyle(Theme.onAccent)
                     .clipShape(RoundedRectangle(cornerRadius: Theme.radiusRow, style: .continuous))
             }
             if source != nil {
@@ -494,7 +494,7 @@ struct LivePhotoToolView: View {
                 Text(source == nil ? "从相册选视频" : "换一个")
                     .font(.subheadline).fontWeight(.semibold)
                     .frame(maxWidth: .infinity).padding(.vertical, 13)
-                    .background(Theme.accent).foregroundStyle(Color.white)
+                    .background(Theme.accent).foregroundStyle(Theme.onAccent)
                     .clipShape(RoundedRectangle(cornerRadius: Theme.radiusRow, style: .continuous))
             }
             if source != nil {
@@ -576,7 +576,7 @@ struct ImageToPDFToolView: View {
                 Text(images.isEmpty ? "从相册选照片" : "已选 \(images.count) 张 · 再选")
                     .font(.subheadline).fontWeight(.semibold)
                     .frame(maxWidth: .infinity).padding(.vertical, 13)
-                    .background(Theme.accent).foregroundStyle(Color.white)
+                    .background(Theme.accent).foregroundStyle(Theme.onAccent)
                     .clipShape(RoundedRectangle(cornerRadius: Theme.radiusRow, style: .continuous))
             }
             if working {
@@ -632,7 +632,7 @@ struct ImageConvertToolView: View {
                 Text(outputs.isEmpty ? "从相册选照片" : "再转一批")
                     .font(.subheadline).fontWeight(.semibold)
                     .frame(maxWidth: .infinity).padding(.vertical, 13)
-                    .background(Theme.accent).foregroundStyle(Color.white)
+                    .background(Theme.accent).foregroundStyle(Theme.onAccent)
                     .clipShape(RoundedRectangle(cornerRadius: Theme.radiusRow, style: .continuous))
             }
             if working {
@@ -696,7 +696,7 @@ struct ImageCompressToolView: View {
                 Text(result == nil ? "从相册选照片" : "换一张")
                     .font(.subheadline).fontWeight(.semibold)
                     .frame(maxWidth: .infinity).padding(.vertical, 13)
-                    .background(Theme.accent).foregroundStyle(Color.white)
+                    .background(Theme.accent).foregroundStyle(Theme.onAccent)
                     .clipShape(RoundedRectangle(cornerRadius: Theme.radiusRow, style: .continuous))
             }
             if result != nil {
@@ -759,7 +759,7 @@ struct ImageResizeToolView: View {
                 Text(result == nil ? "从相册选照片" : "换一张")
                     .font(.subheadline).fontWeight(.semibold)
                     .frame(maxWidth: .infinity).padding(.vertical, 13)
-                    .background(Theme.accent).foregroundStyle(Color.white)
+                    .background(Theme.accent).foregroundStyle(Theme.onAccent)
                     .clipShape(RoundedRectangle(cornerRadius: Theme.radiusRow, style: .continuous))
             }
             if let img = result {
@@ -815,7 +815,7 @@ struct QRScanToolView: View {
                 Text("从相册选带码的图")
                     .font(.subheadline).fontWeight(.semibold)
                     .frame(maxWidth: .infinity).padding(.vertical, 13)
-                    .background(Theme.accent).foregroundStyle(Color.white)
+                    .background(Theme.accent).foregroundStyle(Theme.onAccent)
                     .clipShape(RoundedRectangle(cornerRadius: Theme.radiusRow, style: .continuous))
             }
             if !text.isEmpty {
@@ -962,7 +962,7 @@ struct LinkDownloadToolView: View {
                         .font(.footnote).fontWeight(.medium)
                         .frame(maxWidth: .infinity).padding(.vertical, 11)
                         .background(model.input.isEmpty ? Theme.surfaceSunken : Theme.accent)
-                        .foregroundStyle(model.input.isEmpty ? Theme.textTertiary : Color.white)
+                        .foregroundStyle(model.input.isEmpty ? Theme.textTertiary : Theme.onAccent)
                         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
                 .buttonStyle(.plain)
@@ -1034,7 +1034,7 @@ struct UnzipToolView: View {
                 Text("从文件选压缩包")
                     .font(.subheadline).fontWeight(.semibold)
                     .frame(maxWidth: .infinity).padding(.vertical, 13)
-                    .background(Theme.accent).foregroundStyle(Color.white)
+                    .background(Theme.accent).foregroundStyle(Theme.onAccent)
                     .clipShape(RoundedRectangle(cornerRadius: Theme.radiusRow, style: .continuous))
             }
             .buttonStyle(.plain)

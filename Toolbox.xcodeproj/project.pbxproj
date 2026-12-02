@@ -12,6 +12,9 @@
 		021C24997888BA779613C3BF /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8A4C36AA88CD1EE92948DD8 /* RootView.swift */; };
 		D2805C3CA49D0878B3474D59 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D518EDFFB09EB507A2F2C5 /* HomeView.swift */; };
 		BCFB8F139FF35517D7CCC81A /* Workshop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F1CD6B6197B505F5296AA /* Workshop.swift */; };
+		58C4A575515A738185F72E50 /* TextWorkshop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C33F64055858DDB3FB4AB93 /* TextWorkshop.swift */; };
+		E5AA1AFA0B3F2B6271C9AF60 /* FilesWorkshop.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE7E980B45B1C70EB93FFAF /* FilesWorkshop.swift */; };
+		2D0A42920019174762BFA960 /* MediaWorkshop.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBB151B38500B3BE28971D0B /* MediaWorkshop.swift */; };
 		B2ACBDE4613E4F0C56A91157 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C4CC8E1B5394FFE9DDA3BF9 /* SettingsView.swift */; };
 		56624D57C7ADDBF14471D913 /* TimerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 677E68F0F80F437C35DB3D4C /* TimerStore.swift */; };
 		97A3AA6B4A7A543B8B6616B5 /* ToolDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FB1DFFF49D7C5231235C9E3 /* ToolDetailView.swift */; };
@@ -59,6 +62,9 @@
 		A8A4C36AA88CD1EE92948DD8 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		E4D518EDFFB09EB507A2F2C5 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		0A0F1CD6B6197B505F5296AA /* Workshop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workshop.swift; sourceTree = "<group>"; };
+		3C33F64055858DDB3FB4AB93 /* TextWorkshop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextWorkshop.swift; sourceTree = "<group>"; };
+		EDE7E980B45B1C70EB93FFAF /* FilesWorkshop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilesWorkshop.swift; sourceTree = "<group>"; };
+		EBB151B38500B3BE28971D0B /* MediaWorkshop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaWorkshop.swift; sourceTree = "<group>"; };
 		2C4CC8E1B5394FFE9DDA3BF9 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		677E68F0F80F437C35DB3D4C /* TimerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerStore.swift; sourceTree = "<group>"; };
 		2FB1DFFF49D7C5231235C9E3 /* ToolDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolDetailView.swift; sourceTree = "<group>"; };
@@ -106,6 +112,9 @@
 			A8A4C36AA88CD1EE92948DD8 /* RootView.swift */,
 			E4D518EDFFB09EB507A2F2C5 /* HomeView.swift */,
 			0A0F1CD6B6197B505F5296AA /* Workshop.swift */,
+			3C33F64055858DDB3FB4AB93 /* TextWorkshop.swift */,
+			EDE7E980B45B1C70EB93FFAF /* FilesWorkshop.swift */,
+			EBB151B38500B3BE28971D0B /* MediaWorkshop.swift */,
 			2C4CC8E1B5394FFE9DDA3BF9 /* SettingsView.swift */,
 			677E68F0F80F437C35DB3D4C /* TimerStore.swift */,
 			2FB1DFFF49D7C5231235C9E3 /* ToolDetailView.swift */,
@@ -193,6 +202,9 @@
 			021C24997888BA779613C3BF /* RootView.swift in Sources */,
 			D2805C3CA49D0878B3474D59 /* HomeView.swift in Sources */,
 			BCFB8F139FF35517D7CCC81A /* Workshop.swift in Sources */,
+			58C4A575515A738185F72E50 /* TextWorkshop.swift in Sources */,
+			E5AA1AFA0B3F2B6271C9AF60 /* FilesWorkshop.swift in Sources */,
+			2D0A42920019174762BFA960 /* MediaWorkshop.swift in Sources */,
 			B2ACBDE4613E4F0C56A91157 /* SettingsView.swift in Sources */,
 			56624D57C7ADDBF14471D913 /* TimerStore.swift in Sources */,
 			97A3AA6B4A7A543B8B6616B5 /* ToolDetailView.swift in Sources */,

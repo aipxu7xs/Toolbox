@@ -68,7 +68,7 @@ struct VideoConvertToolView: View {
                     Image(systemName: "arrow.right")
                 }
                 .font(.subheadline)
-                .foregroundStyle(Color.white)
+                .foregroundStyle(Theme.onAccent)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 14)
                 .frame(maxWidth: .infinity)
@@ -518,7 +518,7 @@ struct VideoJobDetailView: View {
                         Text("存到相册")
                             .font(.subheadline).fontWeight(.medium)
                             .frame(maxWidth: .infinity).padding(.vertical, 13)
-                            .background(Theme.accent).foregroundStyle(Color.white)
+                            .background(Theme.accent).foregroundStyle(Theme.onAccent)
                             .clipShape(RoundedRectangle(cornerRadius: Theme.radiusRow, style: .continuous))
                     }
                     .buttonStyle(.plain)
